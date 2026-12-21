@@ -83,6 +83,9 @@
         "repository": "https://github.com/fairgarden/members.git",
         "commit": "d08534dba6a7607f606762cf8b03eaca420e0e10"
       }
-    }
+    },
+    "follows": [
+      "parents/manhattanlandtrust/org"
+    ]
   }
 }

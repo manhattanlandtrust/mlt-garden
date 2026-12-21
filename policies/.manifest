@@ -1,7 +1,19 @@
 {
-  "roots": ["fairgarden"],
+  "roots": [
+    "fairgarden",
+    "handbook/serenity",
+    "handbook/carver"
+  ],
   "metadata": {
-    "organization": "FairGarden",
-    "source": "https://github.com/fairgarden/core/tree/main/policies"
+    "organization": "Manhattan Land Trust gardens",
+    "source": "https://github.com/manhattanlandtrust/mlt-garden/tree/main/policies",
+    "tenants": {
+      "handbook/serenity": [
+        "serenity"
+      ],
+      "handbook/carver": [
+        "carver"
+      ]
+    }
   }
 }

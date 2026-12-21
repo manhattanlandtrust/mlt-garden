@@ -28,3 +28,6 @@
 [submodule "apps/procedure"]
 	path = apps/procedure
 	url = https://github.com/fairgarden/procedure.git
+[submodule "parents/manhattanlandtrust/org"]
+	path = parents/manhattanlandtrust/org
+	url = https://github.com/manhattanlandtrust/org.git

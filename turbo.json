@@ -79,7 +79,9 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/*/policies/**",
         "$TURBO_ROOT$/packages/*/policies/**",
-        "$TURBO_ROOT$/package.json"
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/pnpm-lock.yaml",
+        "$TURBO_ROOT$/parents/manhattanlandtrust/org/policies/**"
       ],
       "outputs": [
         "dist/**"
@@ -101,7 +103,9 @@
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/apps/*/policies/**",
         "$TURBO_ROOT$/packages/*/policies/**",
-        "$TURBO_ROOT$/package.json"
+        "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/pnpm-lock.yaml",
+        "$TURBO_ROOT$/parents/manhattanlandtrust/org/policies/**"
       ],
       "passThroughEnv": [
         "OPA"
@@ -253,6 +257,8 @@
         "$TURBO_ROOT$/apps/*/policies/**",
         "$TURBO_ROOT$/packages/*/policies/**",
         "$TURBO_ROOT$/package.json",
+        "$TURBO_ROOT$/pnpm-lock.yaml",
+        "$TURBO_ROOT$/parents/manhattanlandtrust/org/policies/**",
         "$TURBO_ROOT$/.regal/**",
         "$TURBO_ROOT$/.markdownlint*"
       ],

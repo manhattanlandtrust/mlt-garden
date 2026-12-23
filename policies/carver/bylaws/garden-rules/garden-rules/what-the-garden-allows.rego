@@ -19,40 +19,38 @@
 #     verb: "is"
 #     action: "allowed"
 #     facts:
-#       - id: "respectful"
+#       - id: "neighborly"
 #         type: "yes-no"
 #         label: "it is peaceful and neighborly"
 #         negative: "it is harassment"
-#       - id: "smoking"
-#         type: "yes-no"
-#         label: "it is smoking or vaping"
-#         negative: "it is not"
-#       - id: "alcohol"
-#         type: "yes-no"
-#         label: "it involves alcohol"
-#         negative: "it involves none"
-#       - id: "illegal-or-nuisance"
-#         type: "yes-no"
-#         label: "it involves drugs or an illegal plant"
-#         negative: "it involves neither"
-#     requirements:
-#       - id: "kind"
-#         condition: {match: "all", tests: [{fact: "respectful", is: true}]}
-#         reason: "No harassment of any kind, which may result in revocation for
-#           the season."
+#         policy: "no-harassment"
 #       - id: "smoke-free"
-#         condition:
-#           match: "all"
-#           tests:
-#             - {fact: "smoking", is: false}
-#             - {fact: "alcohol", is: false}
-#             - {fact: "illegal-or-nuisance", is: false}
-#         reason: "No smoking or vaping of any kind;
-#           and using alcohol or drugs, or growing any illegal substance,
-#           is grounds for suspension for two weeks."
+#         type: "yes-no"
+#         label: "nobody smokes or vapes"
+#         negative: "someone smokes or vapes"
+#         policy: "no-smoking"
+#       - id: "sober"
+#         type: "yes-no"
+#         label: "it involves no alcohol, drugs or illegal plants"
+#         negative: "it involves alcohol, drugs or an illegal plant"
+#         policy: "no-alcohol-or-drugs"
+#     requirements:
+#       - id: "neighborly"
+#         condition: {match: "all", tests: [{fact: "neighborly", is: true}]}
+#         reason: "Harassment of any kind is not tolerated."
+#       - id: "smoke-free"
+#         condition: {match: "all", tests: [{fact: "smoke-free", is: true}]}
+#         reason: "No smoking or vaping of any kind."
+#       - id: "sober"
+#         condition: {match: "all", tests: [{fact: "sober", is: true}]}
+#         reason: "No alcohol or drugs, and no growing of any
+#           illegal substance."
 #     standard: "operations.fairgarden.org/policies/space-use"
 package handbook.carver.policies["what-the-garden-allows"]
 
+import data.handbook.carver.policies["no-alcohol-or-drugs"] as no_alcohol_or_drugs
+import data.handbook.carver.policies["no-harassment"] as no_harassment
+import data.handbook.carver.policies["no-smoking"] as no_smoking
 import rego.v1
 
 # METADATA
@@ -62,50 +60,72 @@ import rego.v1
 #
 #   (a) it is peaceful and neighborly;
 #
-#   (b) all of these are true:
-#         (i) it is not;
-#         (ii) it involves none;
-#         (iii) it involves neither.
+#   (b) nobody smokes or vapes;
+#
+#   (c) it involves no alcohol, drugs or illegal plants.
 # entrypoint: true
 # custom:
 #   kind: permission
 #   topic: "conduct"
 #   facts:
-#     - "respectful"
-#     - "smoking"
-#     - "alcohol"
-#     - "illegal-or-nuisance"
+#     - "neighborly"
+#     - "smoke-free"
+#     - "sober"
+#   answered_by:
+#     neighborly: "no-harassment"
+#     smoke-free: "no-smoking"
+#     sober: "no-alcohol-or-drugs"
 #   standard: "operations.fairgarden.org/policies/space-use"
 decision := {"allow": allow, "reasons": reasons, "missing": missing}
 
 # What it was told, each fact only in a form it can use:
 # true or false for a yes or no, a number for a number or an amount,
 # and one of the choices for a choice. Anything else is as good as not told.
-# respectful: whether it is peaceful and neighborly; true or false
-# smoking: whether it is smoking or vaping; true or false
-# alcohol: whether it involves alcohol; true or false
-# illegal-or-nuisance: whether it involves drugs or an illegal plant;
-# true or false
-told_fact("respectful") := input.facts.respectful if is_boolean(input.facts.respectful)
+# neighborly: whether it is peaceful and neighborly; true or false
+# smoke-free: whether nobody smokes or vapes; true or false
+# sober: whether it involves no alcohol, drugs or illegal plants; true or false
+told_fact("neighborly") := input.facts.neighborly if is_boolean(input.facts.neighborly)
 
-told_fact("smoking") := input.facts.smoking if is_boolean(input.facts.smoking)
+told_fact("smoke-free") := input.facts["smoke-free"] if is_boolean(input.facts["smoke-free"])
 
-told_fact("alcohol") := input.facts.alcohol if is_boolean(input.facts.alcohol)
-
-told_fact("illegal-or-nuisance") := input.facts["illegal-or-nuisance"] if is_boolean(input.facts["illegal-or-nuisance"])
+told_fact("sober") := input.facts.sober if is_boolean(input.facts.sober)
 
 fact_pairs contains [id, value] if {
-	some id in ["respectful", "smoking", "alcohol", "illegal-or-nuisance"]
+	some id in ["neighborly", "smoke-free", "sober"]
 	value := told_fact(id)
+}
+
+# Not told: what no-harassment answers, asked with the same facts,
+# when it has every one it needs.
+fact_pairs contains ["neighborly", no_harassment.decision.allow] if {
+	not told_yes_no("neighborly")
+	count(no_harassment.decision.missing) == 0
+}
+
+# Not told: what no-smoking answers, asked with the same facts,
+# when it has every one it needs.
+fact_pairs contains ["smoke-free", no_smoking.decision.allow] if {
+	not told_yes_no("smoke-free")
+	count(no_smoking.decision.missing) == 0
+}
+
+# Not told: what no-alcohol-or-drugs answers, asked with the same facts,
+# when it has every one it needs.
+fact_pairs contains ["sober", no_alcohol_or_drugs.decision.allow] if {
+	not told_yes_no("sober")
+	count(no_alcohol_or_drugs.decision.missing) == 0
 }
 
 facts[id] := value if some [id, value] in fact_pairs
 
 told := object.keys(facts)
 
+# Whether a fact was told as true or false.
+told_yes_no(id) if is_boolean(input.facts[id])
+
 # Facts it was not told, or not in a form it can use.
 # With any of them, the answer is no.
-missing := [id | some id in ["respectful", "smoking", "alcohol", "illegal-or-nuisance"]; not id in told]
+missing := [id | some id in ["neighborly", "smoke-free", "sober"]; not id in told]
 
 default allow := false
 
@@ -116,17 +136,13 @@ allow if {
 }
 
 # (a) it is peaceful and neighborly
-met contains "kind" if facts.respectful == true
+met contains "neighborly" if facts.neighborly == true
 
-# (b) all of these are true:
-#       (i) it is not;
-#       (ii) it involves none;
-#       (iii) it involves neither
-met contains "smoke-free" if {
-	facts.smoking == false
-	facts.alcohol == false
-	facts["illegal-or-nuisance"] == false
-}
+# (b) nobody smokes or vapes
+met contains "smoke-free" if facts["smoke-free"] == true
+
+# (c) it involves no alcohol, drugs or illegal plants
+met contains "sober" if facts.sober == true
 
 # Once every fact is known, each requirement with a reason that is neither met
 # nor waived stands in the way.
@@ -143,9 +159,7 @@ reasons[id] := reason_words[id] if some id in failing
 # METADATA
 # custom:
 #   reason_words:
-#     kind: "No harassment of any kind, which may result in revocation for
-#       the season."
-#     "smoke-free": "No smoking or vaping of any kind;
-#       and using alcohol or drugs, or growing any illegal substance,
-#       is grounds for suspension for two weeks."
+#     neighborly: "Harassment of any kind is not tolerated."
+#     "smoke-free": "No smoking or vaping of any kind."
+#     sober: "No alcohol or drugs, and no growing of any illegal substance."
 reason_words := said.custom.reason_words if said := rego.metadata.rule()

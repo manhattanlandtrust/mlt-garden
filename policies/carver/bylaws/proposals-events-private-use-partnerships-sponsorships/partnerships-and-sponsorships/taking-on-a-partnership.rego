@@ -33,6 +33,7 @@
 #         type: "yes-no"
 #         label: "its proposal discloses its terms"
 #         negative: "it does not"
+#         policy: "what-a-partnership-discloses"
 #       - id: "parent-requirements-met"
 #         type: "yes-no"
 #         label: "MLT’s requirements are met"
@@ -65,6 +66,7 @@
 #     standard: "procedure.fairgarden.org/policies/partnerships"
 package handbook.carver.policies["taking-on-a-partnership"]
 
+import data.handbook.carver.policies["what-a-partnership-discloses"] as what_a_partnership_discloses
 import rego.v1
 
 # METADATA
@@ -90,6 +92,8 @@ import rego.v1
 #     - "discussed-at-meeting"
 #     - "discloses-the-terms"
 #     - "parent-requirements-met"
+#   answered_by:
+#     discloses-the-terms: "what-a-partnership-discloses"
 #   standard: "procedure.fairgarden.org/policies/partnerships"
 decision := {"allow": allow, "reasons": reasons, "missing": missing}
 
@@ -128,9 +132,19 @@ fact_pairs contains [id, value] if {
 	value := told_fact(id)
 }
 
+# Not told: what what-a-partnership-discloses answers,
+# asked with the same facts, when it has every one it needs.
+fact_pairs contains ["discloses-the-terms", what_a_partnership_discloses.decision.allow] if {
+	not told_yes_no("discloses-the-terms")
+	count(what_a_partnership_discloses.decision.missing) == 0
+}
+
 facts[id] := value if some [id, value] in fact_pairs
 
 told := object.keys(facts)
+
+# Whether a fact was told as true or false.
+told_yes_no(id) if is_boolean(input.facts[id])
 
 # Facts it was not told, or not in a form it can use.
 # With any of them, the answer is no.

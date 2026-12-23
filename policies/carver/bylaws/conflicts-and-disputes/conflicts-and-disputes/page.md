@@ -1,6 +1,10 @@
 # Section 7.1
 
-<!-- section: {id: "conflicts-and-disputes", policy: "settling-a-dispute"} -->
+<!-- section: {
+  id: "conflicts-and-disputes",
+  policy: "settling-a-dispute",
+  passages: ["repeated-violations"]
+} -->
 
 Disagreements are inevitable. The Garden handles conflicts
 and disputes as follows:
@@ -13,9 +17,7 @@ and disputes as follows:
   membership meeting.
 - Members agree to engage in good faith and to abide by the final decision of
   the Garden.
-- Repeated or egregious violations of the Garden Rules
-  or membership agreement may result in two week suspension, season revocation,
-  or permanent revocation of membership without refund.
+- [Repeated or egregious violations](./repeated-violations/page.md)
 
 ---
 

@@ -8,7 +8,7 @@
 #       informs members of upcoming events; keeps a log of the membership
 #       and their contact information; handles all written correspondence."
 #     chosen: "elected"
-#     "on": ["executive"]
+#     "on": ["officers", "executive"]
 #     setIn: "bylaws/elected-positions/secretary"
 package handbook.serenity.positions.secretary
 

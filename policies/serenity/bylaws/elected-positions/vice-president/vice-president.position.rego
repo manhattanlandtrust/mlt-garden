@@ -10,7 +10,7 @@
 #       and special meetings; distributes the keys to members;
 #       holds a back-up copy of the by-laws."
 #     chosen: "elected"
-#     "on": ["executive"]
+#     "on": ["officers", "executive"]
 #     setIn: "bylaws/elected-positions/vice-president"
 package handbook.serenity.positions["vice-president"]
 

@@ -1,6 +1,6 @@
 # Section 13.5: Treasurer
 
-<!-- section: {id: "treasurer", policy: "signing-a-check"} -->
+<!-- section: {id: "treasurer", passages: ["signing-a-check"]} -->
 
 The Treasurer is responsible for:
 
@@ -10,11 +10,6 @@ The Treasurer is responsible for:
 3. Collecting receipts and reimbursing members for money spent.
 4. Reporting on the Garden’s financial status on a regular basis.
 5. Depositing money into the Garden non-profit account.
-6. Signing all checks along with two other officers.
-   There should always be at least two signatures.
+6. [Signing a check](./signing-a-check/page.md)
 7. Maintaining Garden account.
 8. Developing written reports and presenting them at meetings when required.
-
----
-
-[Comments on Section 13.5, which are not binding](./comments.md)

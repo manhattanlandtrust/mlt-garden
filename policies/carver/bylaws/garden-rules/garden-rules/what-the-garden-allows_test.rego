@@ -8,8 +8,8 @@ import data.org.fairgarden.operations.policies["space-use"] as standard
 import rego.v1
 
 # Example: Weeding on a Sunday
-# It is peaceful and neighborly, it is not, it involves none,
-# and it involves neither.
+# It is peaceful and neighborly, nobody smokes or vapes,
+# and it involves no alcohol, drugs or illegal plants.
 # The answer should be yes.
 
 # METADATA
@@ -18,24 +18,16 @@ import rego.v1
 #   example:
 #     id: "weeding"
 #     title: "Weeding on a Sunday"
-#     facts:
-#       respectful: true
-#       smoking: false
-#       alcohol: false
-#       "illegal-or-nuisance": false
+#     facts: {neighborly: true, "smoke-free": true, sober: true}
 #     expect: {allow: true}
 test_weeding if {
-	answer := policy.decision with input as {"facts": {
-		"respectful": true,
-		"smoking": false,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-	}}
+	answer := policy.decision with input as {"facts": {"neighborly": true, "smoke-free": true, "sober": true}}
 	answer.allow == true
 }
 
 # Example: Harassing a member
-# It is harassment, it is not, it involves none, and it involves neither.
+# It is harassment, nobody smokes or vapes, and it involves no alcohol,
+# drugs or illegal plants.
 # The answer should be no, because of (a).
 
 # METADATA
@@ -44,27 +36,18 @@ test_weeding if {
 #   example:
 #     id: "harassing"
 #     title: "Harassing a member"
-#     facts:
-#       respectful: false
-#       smoking: false
-#       alcohol: false
-#       "illegal-or-nuisance": false
-#     expect: {allow: false, because: ["kind"]}
+#     facts: {neighborly: false, "smoke-free": true, sober: true}
+#     expect: {allow: false, because: ["neighborly"]}
 test_harassing if {
-	answer := policy.decision with input as {"facts": {
-		"respectful": false,
-		"smoking": false,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-	}}
+	answer := policy.decision with input as {"facts": {"neighborly": false, "smoke-free": true, "sober": true}}
 	answer.allow == false
 	answer.missing == []
-	object.keys(answer.reasons) == {"kind"}
+	object.keys(answer.reasons) == {"neighborly"}
 }
 
 # Example: Vaping by the gazebo
-# It is peaceful and neighborly, it is smoking or vaping, it involves none,
-# and it involves neither.
+# It is peaceful and neighborly, someone smokes or vapes,
+# and it involves no alcohol, drugs or illegal plants.
 # The answer should be no, because of (b).
 
 # METADATA
@@ -73,28 +56,19 @@ test_harassing if {
 #   example:
 #     id: "vape"
 #     title: "Vaping by the gazebo"
-#     facts:
-#       respectful: true
-#       smoking: true
-#       alcohol: false
-#       "illegal-or-nuisance": false
+#     facts: {neighborly: true, "smoke-free": false, sober: true}
 #     expect: {allow: false, because: ["smoke-free"]}
 test_vape if {
-	answer := policy.decision with input as {"facts": {
-		"respectful": true,
-		"smoking": true,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-	}}
+	answer := policy.decision with input as {"facts": {"neighborly": true, "smoke-free": false, "sober": true}}
 	answer.allow == false
 	answer.missing == []
 	object.keys(answer.reasons) == {"smoke-free"}
 }
 
 # Example: A beer at the picnic table
-# It is peaceful and neighborly, it is not, it involves alcohol,
-# and it involves neither.
-# The answer should be no, because of (b).
+# It is peaceful and neighborly, nobody smokes or vapes,
+# and it involves alcohol, drugs or an illegal plant.
+# The answer should be no, because of (c).
 
 # METADATA
 # title: "A beer at the picnic table"
@@ -102,22 +76,13 @@ test_vape if {
 #   example:
 #     id: "beer"
 #     title: "A beer at the picnic table"
-#     facts:
-#       respectful: true
-#       smoking: false
-#       alcohol: true
-#       "illegal-or-nuisance": false
-#     expect: {allow: false, because: ["smoke-free"]}
+#     facts: {neighborly: true, "smoke-free": true, sober: false}
+#     expect: {allow: false, because: ["sober"]}
 test_beer if {
-	answer := policy.decision with input as {"facts": {
-		"respectful": true,
-		"smoking": false,
-		"alcohol": true,
-		"illegal-or-nuisance": false,
-	}}
+	answer := policy.decision with input as {"facts": {"neighborly": true, "smoke-free": true, "sober": false}}
 	answer.allow == false
 	answer.missing == []
-	object.keys(answer.reasons) == {"smoke-free"}
+	object.keys(answer.reasons) == {"sober"}
 }
 
 # What it allows in "Weeding on a Sunday", nothing these documents follow
@@ -125,10 +90,9 @@ test_beer if {
 test_weeding_nothing_beneath_refuses if {
 	answers := [answer | answer := standard.decision with input as {
 		"facts": {
-			"respectful": true,
-			"smoking": false,
-			"alcohol": false,
-			"illegal-or-nuisance": false,
+			"neighborly": true,
+			"smoke-free": true,
+			"sober": true,
 		},
 		"tenant": "carver",
 	}]

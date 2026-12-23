@@ -20,7 +20,7 @@
 #         actor: "The person interested"
 #         action: "fills out a membership application form,
 #           which the Executive Committee reviews"
-#         policies: []
+#         policies: [{policy: "membership-application"}]
 #       - id: "accept"
 #         actor: "The garden membership"
 #         action: "passes a motion to accept them as a participant"

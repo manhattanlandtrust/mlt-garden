@@ -2,7 +2,8 @@
 
 <!-- section: {
   id: "partnerships-and-sponsorships",
-  policy: "taking-on-a-partnership"
+  policy: "taking-on-a-partnership",
+  passages: ["committing-the-garden", "what-a-partnership-discloses"]
 } -->
 
 Any proposed partnership, sponsorship, collaboration,
@@ -15,25 +16,10 @@ Proposed partnerships and sponsorships will also be presented
 or discussed at a general member meeting so that members are aware of proposed
 relationships involving the garden.
 
-Members are welcome to identify, suggest, and introduce potential partners
-or sponsors. However, no individual member may independently enter into an
-agreement, make commitments on behalf of the garden,
-promise garden access or benefits, authorize use of the Carver Community Garden
-name or identity, or represent that a partnership
-or sponsorship has been approved without authorization from both committees.
+[Committing the garden](./committing-the-garden/page.md)
 
-Partnership and sponsorship proposals must additionally disclose, as applicable:
-
-- Purpose and scope of the proposed relationship
-- Funding, products, services, programming, promotion,
-  or other support the organization proposes to provide
-- What Carver Community Garden would provide or commit to in return
-- Any proposed signage, branding, social media, photography, video, press,
-  or promotional activity
-- Financial terms or exchange of goods or service
-- Duration of the proposed relationship
-- Events, garden access, or member participation associated with
-  the relationship
+[What a partnership’s
+proposal discloses](./what-a-partnership-discloses/page.md)
 
 No sponsorship funds, payments, donations, products, services,
 or other benefits may be accepted on behalf of Carver Community Garden

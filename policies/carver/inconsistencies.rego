@@ -111,7 +111,7 @@
 #           - "keeping-a-plot"
 #           - "gardening-organically"
 #           - "using-shared-supplies"
-#           - "what-the-garden-allows"
+#           - "no-alcohol-or-drugs"
 #       - id: "suspension-length"
 #         title: "How long a suspension lasts"
 #         question: "How long is a suspension, and what is the Season
@@ -126,7 +126,7 @@
 #         policies:
 #           - "the-next-step"
 #           - "rejoining-after-suspension"
-#           - "what-the-garden-allows"
+#           - "no-alcohol-or-drugs"
 #       - id: "tickets"
 #         title: "Fees and tickets"
 #         question: "Are fees or tickets ever allowed for an event in
@@ -138,7 +138,10 @@
 #           whose proposal discloses the ticket price."
 #         reading: "A complete proposal keeps the disclaimer;
 #           charging members allows a fee the Executive Committee approves."
-#         policies: ["a-complete-proposal", "charging-members"]
+#         policies:
+#           - "a-complete-proposal"
+#           - "charging-members"
+#           - "a-ticketed-event"
 #       - id: "produce-giveaways"
 #         title: "Approving a produce giveaway"
 #         question: "Does a giveaway from community-managed

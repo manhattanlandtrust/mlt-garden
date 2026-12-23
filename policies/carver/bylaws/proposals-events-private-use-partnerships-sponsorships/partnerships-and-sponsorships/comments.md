@@ -24,6 +24,12 @@ or its benefits be accepted only if all of these are true:
 
 Nobody commits the garden, or its name, to an outside organization alone.
 
+### Goes by
+
+- [Bylaws § 5.2: What a partnership’s proposal
+  discloses](./what-a-partnership-discloses/page.md),
+  for whether its proposal discloses its terms
+
 ### Notes
 
 Corrected from the ratified bylaws: “must, additionally disclose” to “must

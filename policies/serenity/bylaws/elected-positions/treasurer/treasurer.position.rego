@@ -11,7 +11,7 @@
 #       signs every check with other officers; maintains the account;
 #       writes and presents reports when required."
 #     chosen: "elected"
-#     "on": ["executive"]
+#     "on": ["officers", "executive"]
 #     setIn: "bylaws/elected-positions/treasurer"
 package handbook.serenity.positions.treasurer
 

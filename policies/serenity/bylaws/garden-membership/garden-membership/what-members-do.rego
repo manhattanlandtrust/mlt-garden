@@ -26,11 +26,9 @@ import rego.v1
 #   and clean up after a program; take part in keeping the garden open for
 #   public access hours; keep the garden safe and secure;
 #   are respectful to other members and guests; keep a good working relationship
-#   with other members and volunteers; tell a member of the executive committee
-#   when they cannot do their duties, and find another member to help out for a
-#   while; take part in community organizations that could act as an arm to the
-#   garden, as the Community Board and the Precinct Council;
-#   and represent the garden at Land Trust meetings.
+#   with other members and volunteers; take part in community organizations
+#   that could act as an arm to the garden, as the Community Board
+#   and the Precinct Council; and represent the garden at Land Trust meetings.
 # entrypoint: true
 # custom:
 #   kind: statement
@@ -46,11 +44,9 @@ decision := {"statement": statement, "terms": terms}
 #   and clean up after a program; take part in keeping the garden open for
 #   public access hours; keep the garden safe and secure;
 #   are respectful to other members and guests; keep a good working relationship
-#   with other members and volunteers; tell a member of the executive committee
-#   when they cannot do their duties, and find another member to help out for a
-#   while; take part in community organizations that could act as an arm to the
-#   garden, as the Community Board and the Precinct Council;
-#   and represent the garden at Land Trust meetings.
+#   with other members and volunteers; take part in community organizations
+#   that could act as an arm to the garden, as the Community Board
+#   and the Precinct Council; and represent the garden at Land Trust meetings.
 statement := said.description if said := rego.metadata.rule()
 
 # It settles nothing a program could read by itself: only its words.

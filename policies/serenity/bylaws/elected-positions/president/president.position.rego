@@ -9,7 +9,7 @@
 #       and suggests to members how to meet them; fills out grant applications;
 #       presides over a grievance procedure."
 #     chosen: "elected"
-#     "on": ["executive"]
+#     "on": ["officers", "executive"]
 #     setIn: "bylaws/elected-positions/president"
 package handbook.serenity.positions.president
 

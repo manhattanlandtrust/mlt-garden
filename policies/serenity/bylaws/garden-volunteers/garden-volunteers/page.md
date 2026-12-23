@@ -2,23 +2,17 @@
 
 <!-- section: {
   id: "garden-volunteers",
-  policy: "the-kinds-of-member",
-  also: ["what-volunteers-do", "who-may-serve"]
+  passages: [
+    "the-kinds-of-member",
+    "how-volunteers-join",
+    "what-volunteers-do",
+    "who-may-serve",
+    "beds-and-keys-for-volunteers"
+  ]
 } -->
 
-1. Volunteers of the garden do not have the same level of responsibilities as
-   garden members.
-2. Volunteers go through the same application process as participants
-   who wish to become members and are also subject to a three-week
-   probationary period.
-3. Volunteers do not have to pay dues, attend meetings
-   or represent the garden at Land Trust or outside community meetings.
-4. Volunteers cannot vote on decisions affecting the garden
-   and cannot serve as a garden officer.
-5. Volunteers also have less priority for receiving bed space
-   and can only receive a key to the garden at the discretion of the
-   garden group.
-
----
-
-[Comments on Section 4.1, which are not binding](./comments.md)
+1. [Members and volunteers](./the-kinds-of-member/page.md)
+2. [How volunteers join](./how-volunteers-join/page.md)
+3. [What volunteers do](./what-volunteers-do/page.md)
+4. [Voting, and serving as an officer](./who-may-serve/page.md)
+5. [Beds and keys for volunteers](./beds-and-keys-for-volunteers/page.md)

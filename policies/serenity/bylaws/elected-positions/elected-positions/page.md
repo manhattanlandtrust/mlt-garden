@@ -2,30 +2,19 @@
 
 <!-- section: {
   id: "elected-positions",
-  policy: "the-officers",
-  also: [
+  passages: [
+    "the-officers",
+    "when-elections-are-held",
     "an-officer-resigning",
     "filling-an-office-for-now",
+    "electing-a-temporary-officer",
     "an-officer-who-cannot-serve"
   ]
 } -->
 
-1. The term limits for elected positions are for one year.
-2. Elections will be held at the first general meeting of the season.
-3. If an officer is unable to fulfill his or her position,
-   that person should notify the Executive Committee with a written notification
-   of his or her resignation. That officer is also required to try
-   and give two weeks notice to the Executive Committee,
-   depending on the circumstances.
-4. The Garden Members are responsible for seeking out a temporary volunteer to
-   fill the position until the next term.
-5. If there is more than one person interested in filling the temporary
-   position, there should be an election held.
-6. If an officer of the Executive Committee is found incapable of performing his
-   or her duties, the remaining officers must follow the grievance procedure
-   outlined in the Garden By-Laws in order to address problems with
-   that particular officer.
-
----
-
-[Comments on Section 13.1, which are not binding](./comments.md)
+1. [The term of office](./the-officers/page.md)
+2. [When elections are held](./when-elections-are-held/page.md)
+3. [An officer resigning](./an-officer-resigning/page.md)
+4. [Filling an office for now](./filling-an-office-for-now/page.md)
+5. [Electing a temporary officer](./electing-a-temporary-officer/page.md)
+6. [An officer who cannot serve](./an-officer-who-cannot-serve/page.md)

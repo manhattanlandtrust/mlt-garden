@@ -6,19 +6,19 @@
 
 1. The member writes a proposal, in time
    - Goes by [Bylaws § 5.1: A
-     complete proposal](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/proposal-requirement/page.md);
+     complete proposal](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/proposal-requirement/a-complete-proposal/page.md);
      otherwise: Fill in what is missing.
    - Goes by [Bylaws § 5.3: Proposing
-     in time](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/submission-timeline-and-permits/page.md);
+     in time](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/submission-timeline-and-permits/proposing-in-time/page.md);
      otherwise: Choose a later date.
 2. The member presents it at a general member meeting
 3. The Executive Committee votes on it
    - Goes by [Bylaws § 5.1: Approving
-     a proposal](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/proposal-requirement/page.md);
+     a proposal](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/proposal-requirement/approving-a-proposal/page.md);
      otherwise: Say why.
 4. The organizer announces it, once approved, and runs it as approved
    - Goes by [Bylaws § 5.1: Announcing
-     an activity](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/proposal-requirement/page.md);
+     an activity](../../../bylaws/proposals-events-private-use-partnerships-sponsorships/proposal-requirement/announcing-an-activity/page.md);
      otherwise: Wait for approval.
 
 ---

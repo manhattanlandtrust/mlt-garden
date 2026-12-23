@@ -8,8 +8,9 @@ import data.org.fairgarden.operations.policies["space-use"] as standard
 import rego.v1
 
 # Example: Weeding on a Saturday
-# It leaves no trash, it involves none, it involves neither,
-# it takes nothing that is not theirs, and it uses no obscene language.
+# It leaves no trash, it involves no alcoholic beverages,
+# it involves no illicit drugs, it is not gambling,
+# it takes nothing that is not theirs, and nobody uses obscene language.
 # The answer should be yes.
 
 # METADATA
@@ -19,26 +20,29 @@ import rego.v1
 #     id: "weeding"
 #     title: "Weeding on a Saturday"
 #     facts:
-#       litter: false
-#       alcohol: false
-#       "illegal-or-nuisance": false
-#       stealing: false
-#       respectful: true
+#       clean: true
+#       sober: true
+#       "drug-free": true
+#       "no-wager": true
+#       honest: true
+#       "clean-speech": true
 #     expect: {allow: true}
 test_weeding if {
 	answer := policy.decision with input as {"facts": {
-		"litter": false,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-		"stealing": false,
-		"respectful": true,
+		"clean": true,
+		"sober": true,
+		"drug-free": true,
+		"no-wager": true,
+		"honest": true,
+		"clean-speech": true,
 	}}
 	answer.allow == true
 }
 
 # Example: A bag of garbage over the fence
-# It dumps trash or garbage, it involves none, it involves neither,
-# it takes nothing that is not theirs, and it uses no obscene language.
+# It dumps trash or garbage, it involves no alcoholic beverages,
+# it involves no illicit drugs, it is not gambling,
+# it takes nothing that is not theirs, and nobody uses obscene language.
 # The answer should be no, because of (a).
 
 # METADATA
@@ -48,28 +52,31 @@ test_weeding if {
 #     id: "dumping"
 #     title: "A bag of garbage over the fence"
 #     facts:
-#       litter: true
-#       alcohol: false
-#       "illegal-or-nuisance": false
-#       stealing: false
-#       respectful: true
-#     expect: {allow: false, because: ["no-dumping"]}
+#       clean: false
+#       sober: true
+#       "drug-free": true
+#       "no-wager": true
+#       honest: true
+#       "clean-speech": true
+#     expect: {allow: false, because: ["clean"]}
 test_dumping if {
 	answer := policy.decision with input as {"facts": {
-		"litter": true,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-		"stealing": false,
-		"respectful": true,
+		"clean": false,
+		"sober": true,
+		"drug-free": true,
+		"no-wager": true,
+		"honest": true,
+		"clean-speech": true,
 	}}
 	answer.allow == false
 	answer.missing == []
-	object.keys(answer.reasons) == {"no-dumping"}
+	object.keys(answer.reasons) == {"clean"}
 }
 
 # Example: A beer on the bench
-# It leaves no trash, it involves alcoholic beverages, it involves neither,
-# it takes nothing that is not theirs, and it uses no obscene language.
+# It leaves no trash, it involves alcoholic beverages,
+# it involves no illicit drugs, it is not gambling,
+# it takes nothing that is not theirs, and nobody uses obscene language.
 # The answer should be no, because of (b).
 
 # METADATA
@@ -79,29 +86,66 @@ test_dumping if {
 #     id: "beer"
 #     title: "A beer on the bench"
 #     facts:
-#       litter: false
-#       alcohol: true
-#       "illegal-or-nuisance": false
-#       stealing: false
-#       respectful: true
+#       clean: true
+#       sober: false
+#       "drug-free": true
+#       "no-wager": true
+#       honest: true
+#       "clean-speech": true
 #     expect: {allow: false, because: ["sober"]}
 test_beer if {
 	answer := policy.decision with input as {"facts": {
-		"litter": false,
-		"alcohol": true,
-		"illegal-or-nuisance": false,
-		"stealing": false,
-		"respectful": true,
+		"clean": true,
+		"sober": false,
+		"drug-free": true,
+		"no-wager": true,
+		"honest": true,
+		"clean-speech": true,
 	}}
 	answer.allow == false
 	answer.missing == []
 	object.keys(answer.reasons) == {"sober"}
 }
 
+# Example: Illicit drugs behind the shed
+# It leaves no trash, it involves no alcoholic beverages,
+# it involves illicit drugs, it is not gambling, it takes nothing
+# that is not theirs, and nobody uses obscene language.
+# The answer should be no, because of (c).
+
+# METADATA
+# title: "Illicit drugs behind the shed"
+# custom:
+#   example:
+#     id: "drugs"
+#     title: "Illicit drugs behind the shed"
+#     facts:
+#       clean: true
+#       sober: true
+#       "drug-free": false
+#       "no-wager": true
+#       honest: true
+#       "clean-speech": true
+#     expect: {allow: false, because: ["drug-free"]}
+test_drugs if {
+	answer := policy.decision with input as {"facts": {
+		"clean": true,
+		"sober": true,
+		"drug-free": false,
+		"no-wager": true,
+		"honest": true,
+		"clean-speech": true,
+	}}
+	answer.allow == false
+	answer.missing == []
+	object.keys(answer.reasons) == {"drug-free"}
+}
+
 # Example: A card game for money
-# It leaves no trash, it involves none, it involves illicit drugs or gambling,
-# it takes nothing that is not theirs, and it uses no obscene language.
-# The answer should be no, because of (b).
+# It leaves no trash, it involves no alcoholic beverages,
+# it involves no illicit drugs, it is gambling, it takes nothing
+# that is not theirs, and nobody uses obscene language.
+# The answer should be no, because of (d).
 
 # METADATA
 # title: "A card game for money"
@@ -110,29 +154,32 @@ test_beer if {
 #     id: "cards"
 #     title: "A card game for money"
 #     facts:
-#       litter: false
-#       alcohol: false
-#       "illegal-or-nuisance": true
-#       stealing: false
-#       respectful: true
-#     expect: {allow: false, because: ["sober"]}
+#       clean: true
+#       sober: true
+#       "drug-free": true
+#       "no-wager": false
+#       honest: true
+#       "clean-speech": true
+#     expect: {allow: false, because: ["no-wager"]}
 test_cards if {
 	answer := policy.decision with input as {"facts": {
-		"litter": false,
-		"alcohol": false,
-		"illegal-or-nuisance": true,
-		"stealing": false,
-		"respectful": true,
+		"clean": true,
+		"sober": true,
+		"drug-free": true,
+		"no-wager": false,
+		"honest": true,
+		"clean-speech": true,
 	}}
 	answer.allow == false
 	answer.missing == []
-	object.keys(answer.reasons) == {"sober"}
+	object.keys(answer.reasons) == {"no-wager"}
 }
 
 # Example: Picking a neighbor’s tomatoes
-# It leaves no trash, it involves none, it involves neither,
-# it takes what is not theirs, and it uses no obscene language.
-# The answer should be no, because of (c).
+# It leaves no trash, it involves no alcoholic beverages,
+# it involves no illicit drugs, it is not gambling, it takes what is not theirs,
+# and nobody uses obscene language.
+# The answer should be no, because of (e).
 
 # METADATA
 # title: "Picking a neighbor’s tomatoes"
@@ -141,19 +188,21 @@ test_cards if {
 #     id: "tomatoes"
 #     title: "Picking a neighbor’s tomatoes"
 #     facts:
-#       litter: false
-#       alcohol: false
-#       "illegal-or-nuisance": false
-#       stealing: true
-#       respectful: true
+#       clean: true
+#       sober: true
+#       "drug-free": true
+#       "no-wager": true
+#       honest: false
+#       "clean-speech": true
 #     expect: {allow: false, because: ["honest"]}
 test_tomatoes if {
 	answer := policy.decision with input as {"facts": {
-		"litter": false,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-		"stealing": true,
-		"respectful": true,
+		"clean": true,
+		"sober": true,
+		"drug-free": true,
+		"no-wager": true,
+		"honest": false,
+		"clean-speech": true,
 	}}
 	answer.allow == false
 	answer.missing == []
@@ -161,9 +210,10 @@ test_tomatoes if {
 }
 
 # Example: Swearing at a neighbor
-# It leaves no trash, it involves none, it involves neither,
-# it takes nothing that is not theirs, and it uses obscene language.
-# The answer should be no, because of (d).
+# It leaves no trash, it involves no alcoholic beverages,
+# it involves no illicit drugs, it is not gambling,
+# it takes nothing that is not theirs, and someone uses obscene language.
+# The answer should be no, because of (f).
 
 # METADATA
 # title: "Swearing at a neighbor"
@@ -172,19 +222,21 @@ test_tomatoes if {
 #     id: "swearing"
 #     title: "Swearing at a neighbor"
 #     facts:
-#       litter: false
-#       alcohol: false
-#       "illegal-or-nuisance": false
-#       stealing: false
-#       respectful: false
+#       clean: true
+#       sober: true
+#       "drug-free": true
+#       "no-wager": true
+#       honest: true
+#       "clean-speech": false
 #     expect: {allow: false, because: ["clean-speech"]}
 test_swearing if {
 	answer := policy.decision with input as {"facts": {
-		"litter": false,
-		"alcohol": false,
-		"illegal-or-nuisance": false,
-		"stealing": false,
-		"respectful": false,
+		"clean": true,
+		"sober": true,
+		"drug-free": true,
+		"no-wager": true,
+		"honest": true,
+		"clean-speech": false,
 	}}
 	answer.allow == false
 	answer.missing == []
@@ -196,11 +248,12 @@ test_swearing if {
 test_weeding_nothing_beneath_refuses if {
 	answers := [answer | answer := standard.decision with input as {
 		"facts": {
-			"litter": false,
-			"alcohol": false,
-			"illegal-or-nuisance": false,
-			"stealing": false,
-			"respectful": true,
+			"clean": true,
+			"sober": true,
+			"drug-free": true,
+			"no-wager": true,
+			"honest": true,
+			"clean-speech": true,
 		},
 		"tenant": "serenity",
 	}]

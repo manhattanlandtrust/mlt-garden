@@ -12,8 +12,8 @@
 The garden is led by four officers the membership elects:
 a Chair, a Vice Chair, a Secretary, and a Treasurer, together Garden Leadership,
 also called Garden Management or the Executive Committee.
-They are elected for one-year terms, at the first annual meeting of the garden
-season, and may be re-elected.
+They are elected for 1 year, at the first annual meeting of the garden season,
+and may be re-elected.
 
 ### Purpose
 

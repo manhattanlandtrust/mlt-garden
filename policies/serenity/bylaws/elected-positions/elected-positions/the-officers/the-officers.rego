@@ -16,8 +16,9 @@
 #     terms:
 #       - id: "term"
 #         label: "The term of office"
-#         type: "text"
-#         value: "one year"
+#         type: "number"
+#         value: 1
+#         unit: "year"
 #     standard: "membership.fairgarden.org/policies/officers"
 package handbook.serenity.policies["the-officers"]
 
@@ -27,7 +28,7 @@ import rego.v1
 # title: "The officers"
 # description: >-
 #   The garden’s officers are the President, the Vice-President,
-#   the Secretary and the Treasurer. Each is elected for one year,
+#   the Secretary and the Treasurer. Each is elected for 1 year,
 #   at the first general meeting of the season.
 # entrypoint: true
 # custom:
@@ -42,12 +43,12 @@ decision := {"statement": statement, "terms": terms}
 # METADATA
 # description: >-
 #   The garden’s officers are the President, the Vice-President,
-#   the Secretary and the Treasurer. Each is elected for one year,
+#   the Secretary and the Treasurer. Each is elected for 1 year,
 #   at the first general meeting of the season.
 statement := said.description if said := rego.metadata.rule()
 
 # What it settles.
 terms := {
 	# The term of office
-	"term": "one year",
+	"term": 1,
 }

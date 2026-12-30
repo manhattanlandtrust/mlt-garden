@@ -18,8 +18,9 @@
 #     terms:
 #       - id: "term"
 #         label: "The term of office"
-#         type: "text"
-#         value: "one-year terms"
+#         type: "number"
+#         value: 1
+#         unit: "year"
 #     standard: "membership.fairgarden.org/policies/officers"
 package handbook.carver.policies["the-officers"]
 
@@ -31,7 +32,7 @@ import rego.v1
 #   The garden is led by four officers the membership elects:
 #   a Chair, a Vice Chair, a Secretary, and a Treasurer,
 #   together Garden Leadership, also called Garden Management
-#   or the Executive Committee. They are elected for one-year terms,
+#   or the Executive Committee. They are elected for 1 year,
 #   at the first annual meeting of the garden season, and may be re-elected.
 # entrypoint: true
 # custom:
@@ -48,12 +49,12 @@ decision := {"statement": statement, "terms": terms}
 #   The garden is led by four officers the membership elects:
 #   a Chair, a Vice Chair, a Secretary, and a Treasurer,
 #   together Garden Leadership, also called Garden Management
-#   or the Executive Committee. They are elected for one-year terms,
+#   or the Executive Committee. They are elected for 1 year,
 #   at the first annual meeting of the garden season, and may be re-elected.
 statement := said.description if said := rego.metadata.rule()
 
 # What it settles.
 terms := {
 	# The term of office
-	"term": "one-year terms",
+	"term": 1,
 }

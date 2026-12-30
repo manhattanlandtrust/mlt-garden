@@ -10,7 +10,7 @@
 ### How it is read
 
 The garden’s officers are the President, the Vice-President,
-the Secretary and the Treasurer. Each is elected for one year,
+the Secretary and the Treasurer. Each is elected for 1 year,
 at the first general meeting of the season.
 
 ### Purpose

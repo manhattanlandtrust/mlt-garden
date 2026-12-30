@@ -3,7 +3,7 @@
 # custom:
 #   changes:
 #     noticeDays: 14
-#     votes: {numerator: 1, denominator: 2, atLeast: false}
+#     votes: {numerator: 1, denominator: 2, atLeast: false, of: "present"}
 #     setIn: "bylaws/amending-the-bylaws/amending-the-bylaws"
 package handbook.carver.bylaws.changes
 

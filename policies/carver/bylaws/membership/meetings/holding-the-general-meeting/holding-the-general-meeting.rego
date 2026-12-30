@@ -18,6 +18,20 @@
 #     verb: "is"
 #     action: "held as it should be"
 #     terms:
+#       - id: "months"
+#         label: "The months it is held in"
+#         type: "months"
+#         value:
+#           - "february"
+#           - "march"
+#           - "april"
+#           - "may"
+#           - "june"
+#           - "july"
+#           - "august"
+#           - "september"
+#           - "october"
+#           - "november"
 #       - id: "week"
 #         label: "In which week of the month"
 #         type: "choice"
@@ -86,6 +100,7 @@ import rego.v1
 #     - "on-the-set-day"
 #     - "on-the-fallback-day"
 #   terms:
+#     - "months"
 #     - "week"
 #     - "day"
 #     - "starts"
@@ -95,6 +110,8 @@ decision := {"allow": allow, "reasons": reasons, "missing": missing, "terms": te
 
 # What it settles.
 terms := {
+	# The months it is held in
+	"months": ["february", "march", "april", "may", "june", "july", "august", "september", "october", "november"],
 	# In which week of the month
 	"week": "last",
 	# On which day of the week
